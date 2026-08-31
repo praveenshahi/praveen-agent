@@ -1,0 +1,86 @@
+<!--
+  DROP THIS INTO amoris.in's site <head> (AMORISGTM-stardrive/src/layouts/*.astro
+  or wherever the site-wide <head> lives).
+
+  Two things it does:
+
+  1. Advertises the A2A agent via <link rel="alternate"> so agents that
+     crawl amoris.in discover the agent card automatically.
+
+  2. Publishes JSON-LD structured data (Person + Organization + WebSite +
+     agent-as-SoftwareApplication) with cross-@id references so Google
+     Knowledge Graph, Perplexity, ChatGPT search and others treat
+     amoris.in, Praveen and the agent as one entity network.
+
+  The site's own <title>, <meta description>, canonical, og:*, etc.
+  should stay as the site owns them — nothing here overrides those.
+-->
+
+<!-- A2A discovery -->
+<link rel="alternate" type="application/json"
+      href="https://agent.amoris.in/.well-known/agent-card.json"
+      title="A2A Agent Card — Praveen Shahi Agent">
+
+<!-- Optional but useful: point crawlers at the agent's llms.txt -->
+<link rel="alternate" type="text/plain"
+      href="https://agent.amoris.in/llms.txt"
+      title="LLM directory — Praveen Shahi Agent">
+
+<!-- Entity graph: Person, Organization, WebSite, SoftwareApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://amoris.in/#praveen",
+      "name": "Praveen Shahi",
+      "jobTitle": "AI GTM Engineer",
+      "description": "AI GTM Engineer with 10+ years of revenue leadership (ex-Amazon, ex-Meta) and a deliberate 2023 pivot into hands-on AI and agent building. Founder of Amoris.",
+      "email": "mailto:praveenshahi13@gmail.com",
+      "url": "https://amoris.in",
+      "sameAs": [
+        "https://linkedin.com/in/praveenshahi",
+        "https://github.com/praveenshahi"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressCountry": "IN"
+      },
+      "worksFor": { "@id": "https://amoris.in/#amoris" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://amoris.in/#amoris",
+      "name": "Amoris",
+      "url": "https://amoris.in",
+      "description": "AI GTM agency. Builds AI-powered revenue workflows inside the systems businesses already use. Founder-led, Bengaluru.",
+      "founder": { "@id": "https://amoris.in/#praveen" },
+      "foundingDate": "2023",
+      "areaServed": "Worldwide",
+      "email": "mailto:praveenshahi13@gmail.com",
+      "sameAs": ["https://amoris.in"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://amoris.in/#site",
+      "url": "https://amoris.in",
+      "name": "Amoris",
+      "publisher": { "@id": "https://amoris.in/#amoris" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://agent.amoris.in/#agent",
+      "name": "Praveen Shahi Agent",
+      "applicationCategory": "AI Agent",
+      "operatingSystem": "Web (A2A / HTTP JSON-RPC 2.0)",
+      "description": "Public-facing A2A agent that represents Praveen Shahi and Amoris. Ask about shipped work, Amoris SKUs, or fit for a role or GTM problem.",
+      "url": "https://agent.amoris.in",
+      "creator": { "@id": "https://amoris.in/#praveen" },
+      "publisher": { "@id": "https://amoris.in/#amoris" },
+      "provider": { "@id": "https://amoris.in/#amoris" }
+    }
+  ]
+}
+</script>

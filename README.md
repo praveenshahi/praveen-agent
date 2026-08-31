@@ -9,11 +9,12 @@ One agent, one small LangGraph, grounded in a hand-curated knowledge base.
 
 ## What it does
 
-Three intents:
+Four intents:
 
 | Intent      | Example                                                     |
 |-------------|-------------------------------------------------------------|
 | `about`     | "Who is Praveen? What's his positioning?"                   |
+| `amoris`    | "What is Amoris? Explain the Dormant Lead Revenue Recovery SKU." |
 | `evidence`  | "What has he actually built with LangGraph?"                |
 | `fit`       | "Would he be a good founding GTM hire for an AI SaaS?"      |
 
@@ -43,11 +44,12 @@ praveen-agent/
 │   ├── config.py              # env-driven settings
 │   ├── knowledge.py           # YAML/Markdown loader → Record objects
 │   ├── retrieval.py           # dependency-free TF-IDF index
-│   ├── llm.py                 # provider adapters + router
+│   ├── llm.py                 # provider adapters + router (mock/claude/openai/gemini/openrouter)
 │   ├── verification.py        # attested vs unverified claim check
 │   ├── graph.py               # LangGraph pipeline
-│   ├── a2a.py                 # Agent Card generator
-│   └── server.py              # FastAPI (POST /agent, GET /health)
+│   ├── a2a.py                 # Agent Card + JSON-RPC dispatcher + task store
+│   ├── seo.py                 # landing HTML, JSON-LD, robots, llms.txt, sitemap
+│   └── server.py              # FastAPI wiring for every surface
 ├── tests/                     # pytest, no network
 ├── .well-known/agent-card.json
 ├── scripts/ask.py             # local CLI
@@ -110,13 +112,55 @@ docker build -t praveen-agent .
 docker run --rm -p 8080:8080 --env-file .env praveen-agent
 ```
 
-## A2A discovery
+## A2A protocol
 
-`GET /.well-known/agent-card.json` returns the current
-[A2A](https://github.com/google/A2A) Agent Card, wired to the public URL
-configured via `PRAVEEN_AGENT_PUBLIC_URL`. Extra fields (streaming,
-push, state history) are toggled off in V1; enable them here when
-implemented.
+Full A2A discovery + JSON-RPC 2.0 dispatch:
+
+| Path | What |
+|------|------|
+| `GET /.well-known/agent-card.json` | Discovery document (spec v0.3.0). Advertises the JSON-RPC endpoint at `/a2a`. |
+| `GET /.well-known/agent.json` | Legacy path some clients probe — same card. |
+| `POST /a2a` | JSON-RPC 2.0 endpoint. Methods: `message/send`, `tasks/get`, `tasks/cancel`, `agent/authenticatedExtendedCard`. |
+
+`message/send` creates a Task, runs the agent synchronously, and returns
+the completed Task with the answer packaged as an artifact whose
+`metadata` carries the intent, retrieval hits, and the verifier's
+attested/unverified/confidence report.
+
+Task state is in-memory. Fine for one uvicorn process behind nginx.
+Multi-instance deploys should swap `InMemoryTaskStore` in
+`src/praveen_agent/a2a.py` for a Redis-backed store — the `TaskStore`
+protocol is the single seam.
+
+Streaming (`message/stream`), push notifications, and multi-turn
+input-required cycles are declared unsupported in the agent card and
+respond with `-32601 Method not found`.
+
+## SEO / AEO
+
+Answer engines crawl three things; every one is served:
+
+- `GET /` — human-crawlable HTML landing with JSON-LD (`Person`,
+  `Organization`, `WebSite`, `SoftwareApplication`) cross-referenced by
+  `@id` so amoris.in, Praveen, and the agent form one entity graph.
+- `GET /llms.txt` — [llmstxt.org](https://llmstxt.org) directory.
+- `GET /robots.txt` — explicit allow-list for GPTBot, ChatGPT-User,
+  OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended, CCBot,
+  plus everyone. `Sitemap:` pointer.
+- `GET /sitemap.xml`.
+
+To close the loop with the marketing site, drop
+[`deploy/amoris-site-embed.html`](deploy/amoris-site-embed.html) into
+the site-wide `<head>` of amoris.in — it adds a `<link rel="alternate">`
+pointing at the Agent Card and publishes the same JSON-LD graph on the
+marketing side. The `@id` cross-references then merge into one entity
+network in Google's Knowledge Graph.
+
+## Deploy to `agent.amoris.in`
+
+See [`deploy/README.md`](deploy/README.md). Ships a systemd unit,
+nginx config, env-file template, and the amoris.in embed snippet.
+Everything runs on the VPS; nothing runs on your laptop.
 
 ## Update the knowledge base
 
