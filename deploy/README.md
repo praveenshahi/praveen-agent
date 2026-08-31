@@ -65,15 +65,39 @@ curl -s http://127.0.0.1:8080/.well-known/agent-card.json | head
 
 ### 4. nginx site
 
+Two files: the rate-limit zone lives in `http{}` (via `conf.d/`), the
+site block itself in `sites-available/`. Install a minimal HTTP-only
+bootstrap first so certbot can complete its ACME HTTP-01 challenge,
+then swap in the hardened HTTPS config.
+
 ```bash
+# Rate-limit zone (loaded from http{} via /etc/nginx/conf.d/*)
+sudo cp /opt/praveen-agent/deploy/nginx-conf.d-praveen-agent-limits.conf \
+        /etc/nginx/conf.d/praveen-agent-limits.conf
+
+# Bootstrap: HTTP-only site so certbot HTTP-01 can complete
+sudo tee /etc/nginx/sites-available/agent.amoris.in >/dev/null <<'CONF'
+server {
+    listen 80;
+    listen [::]:80;
+    server_name agent.amoris.in;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { proxy_pass http://127.0.0.1:8080; proxy_set_header Host $host; }
+}
+CONF
+sudo mkdir -p /var/www/certbot
+sudo ln -sfn /etc/nginx/sites-available/agent.amoris.in \
+             /etc/nginx/sites-enabled/agent.amoris.in
+sudo nginx -t && sudo systemctl reload nginx
+
+# TLS via Let's Encrypt
+sudo certbot --nginx -d agent.amoris.in \
+     --non-interactive --agree-tos \
+     --email praveenshahi13@gmail.com --redirect
+
+# Now install the hardened config in place of the bootstrap
 sudo cp /opt/praveen-agent/deploy/nginx-agent.amoris.in.conf \
         /etc/nginx/sites-available/agent.amoris.in
-sudo ln -s /etc/nginx/sites-available/agent.amoris.in \
-           /etc/nginx/sites-enabled/agent.amoris.in
-
-# TLS via Let's Encrypt (edits the same file in place)
-sudo certbot --nginx -d agent.amoris.in
-
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
