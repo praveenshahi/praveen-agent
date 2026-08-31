@@ -1,0 +1,158 @@
+# Evidence registry: maps claims → provenance. The verifier reads this
+# to grade any generated response's confidence at claim level.
+
+confidence_scale:
+  VERIFIED: "Directly stated in an authoritative source (AMORIS.md, master profile, DOCX resume, glossary/voice.md)."
+  SOURCE_SUPPORTED: "Stated in a source, but source is not authoritative or may be out of date (e.g. superseded by AMORIS.md)."
+  INFERENCE: "Reasonable synthesis across sources; must be qualified when surfaced."
+  UNKNOWN: "No source coverage yet. Do not turn into VERIFIED."
+
+# When two sources conflict on Amoris positioning, AMORIS.md wins. Older
+# framings (e.g. Amoris AIOS "18 named agents / 6 languages / 3-4 week
+# deploy") from the DOCX resume are retired.
+
+claim_families:
+  identity: {source: master_profile, confidence: VERIFIED}
+  contact: {source: master_profile, confidence: VERIFIED}
+  positioning: {source: master_profile, confidence: VERIFIED}
+  amoris_practice: {source: amoris_md, confidence: VERIFIED}
+  amoris_glossary: {source: amoris_glossary, confidence: VERIFIED}
+  amoris_voice: {source: amoris_voice, confidence: VERIFIED}
+  experience_amazon: {source: master_profile, confidence: VERIFIED}
+  experience_meta: {source: master_profile, confidence: VERIFIED}
+  experience_deloz: {source: master_profile, confidence: VERIFIED}
+  experience_crunchprep: {source: master_profile, confidence: VERIFIED}
+  experience_great_learning: {source: master_profile, confidence: VERIFIED}
+  experience_leverage_edu: {source: master_profile, confidence: VERIFIED}
+  experience_amoris: {source: master_profile, confidence: VERIFIED}
+  experience_msgkart: {source: master_profile, confidence: VERIFIED}
+  project_intel_echo: {source: ai_gtm_engineer_resume_docx, confidence: VERIFIED}
+  project_intel_echo_gtm: {source: ai_gtm_engineer_resume_docx, confidence: SOURCE_SUPPORTED}
+  project_clawbot: {source: master_profile, confidence: VERIFIED}
+  project_rag_sales_kb: {source: master_profile, confidence: VERIFIED}
+  project_amoris_diagnostic_app: {source: amoris_identity, confidence: VERIFIED}
+  capability_ai_gtm_engineering: {source: master_profile, confidence: VERIFIED}
+  capability_llm_agent_engineering: {source: master_profile, confidence: VERIFIED}
+  capability_voice_ai: {source: master_profile, confidence: VERIFIED}
+  capability_gtm_leadership: {source: master_profile, confidence: VERIFIED}
+  capability_sales_enablement: {source: master_profile, confidence: VERIFIED}
+  capability_build_and_deploy: {source: master_profile, confidence: VERIFIED}
+  capability_risk_analytics_foundation: {source: master_profile, confidence: VERIFIED}
+
+# Named entities the verifier should recognise as attested.
+attested_entities:
+  companies:
+    - Amoris
+    - MsgKart
+    - Leverage Edu
+    - Great Learning
+    - CrunchPrep
+    - Deloz
+    - Meta
+    - Amazon
+    - Accenture
+    - ABES Engineering College
+  products:
+    - Amoris
+    - Intel Echo
+    - Intel Echo GTM
+    - Clawbot
+    - RAG Sales Knowledge Base
+  amoris_skus:
+    - Dormant Lead Revenue Recovery
+    - Lead Response Engine
+    - Proposal-to-Close
+    - Revenue Intelligence
+    - Opportunity Scan
+    - Pilot
+    - Deployment
+    - Managed system
+    - Agency partnership
+  amoris_method:
+    - Find
+    - Respond
+    - Convert
+    - Recover
+    - Learn
+    - Loss ledger
+    - Resolution ledger
+    - Reactivation trigger
+    - Loss cause
+    - Resolution event
+    - Stage of death
+    - Held
+    - Receipt
+    - Baseline
+    - Holdout
+    - Incremental
+    - Probe
+    - Adapter in
+    - Adapter out
+    - Reasoning core
+    - Ledger
+    - Profile pack
+    - HOLD
+  tools_ai:
+    - LangGraph
+    - Claude Cowork
+    - Claude
+    - Claude Code
+    - Claude API
+    - OpenAI
+    - OpenAI API
+    - OpenRouter
+    - Gemini
+    - Gemini API
+    - Gemini 2.5
+    - Bland.ai
+    - ElevenLabs
+    - RAG
+    - Cursor
+    - MCP
+  tools_gtm:
+    - Clay
+    - Apollo
+    - Lusha
+    - Instantly
+    - Smartlead
+    - n8n
+    - Make
+    - Zapier
+    - HubSpot
+    - Airtable
+    - MEDDIC
+    - SPIN
+  tools_build:
+    - Python
+    - SQL
+    - JavaScript
+    - Node
+    - React
+    - Vite
+    - Supabase
+    - PostgreSQL
+    - VPS
+    - NGINX
+    - Git
+    - GitHub
+    - npm
+    - Telegram
+    - FastAPI
+    - Docker
+  channels:
+    - WhatsApp
+    - Gmail
+    - Calendar
+    - Google Sheets
+    - Slack
+  places:
+    - Bengaluru
+    - Hyderabad
+    - Delhi-NCR
+    - Gurugram
+    - LATAM
+    - Africa
+    - Asia
+    - UK
+    - US
+    - Australia

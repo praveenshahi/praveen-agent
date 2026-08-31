@@ -1,0 +1,131 @@
+# Amoris — the practice.
+#
+# Canonical source: amorisdocs/AMORIS.md (dated 2026-08-27, later than the
+# master profile) plus glossary.md and voice.md. If any file in this
+# knowledge base disagrees with amorisdocs/AMORIS.md on Amoris positioning,
+# AMORIS.md wins — it was written specifically to be the entry point for
+# any LLM answering about Amoris.
+
+amoris:
+
+  one_line: "Amoris builds AI-powered revenue workflows inside the systems businesses already use."
+  category: "AI GTM agency"
+  founder_led: true
+  incorporation: none   # Amoris is not incorporated; never write "Amoris Inc" or "Amoris Pvt Ltd"
+
+  is_not:
+    - "an AI SaaS (nothing to log into, no seats, no migration)"
+    - "an AI consulting firm (working systems get deployed, not recommendations)"
+    - "an audit company (nobody pays to be told what is broken)"
+    - "a reporting agency (dashboards are not the product)"
+
+  core_belief: >-
+    Most companies don't need more leads. They need to stop leaking the
+    revenue already passing through the funnel.
+
+  method:
+    stages: [Find, Respond, Convert, Recover, Learn]
+    note: "'Find' is the free Opportunity Scan, not a SKU."
+
+  four_leakages:
+    - id: forgotten_demand
+      leak: "Forgotten demand — leads exist, nobody follows up"
+      sku: "Dormant Lead Revenue Recovery"
+      verb: Recover
+      status: "current focus"
+    - id: slow_response
+      leak: "Slow response — hand raised, business too slow"
+      sku: "Lead Response Engine"
+      verb: Respond
+    - id: opportunity_friction
+      leak: "Opportunity friction — proposals slow or untailored"
+      sku: "Proposal-to-Close"
+      verb: Convert
+    - id: decision_blindness
+      leak: "Decision blindness — data exists, nobody sees what changed"
+      sku: "Revenue Intelligence"
+      verb: Learn
+
+  active_sku:
+    name: "Dormant Lead Revenue Recovery"
+    variants:
+      - id: "SKU 01a"
+        segment: B2C
+        state: "current focus"
+      - id: "SKU 01b"
+        segment: B2B
+        state: "later"
+    idea_it_turns_on: >-
+      Loss reason and resolution event live in different departments, and
+      nobody joins them. Sales records why deals die. Product/marketing
+      know what has since shipped. The join is the reactivation trigger:
+      "the thing that blocked you no longer does".
+    two_passes:
+      probe:
+        who: "whole reachable cohort"
+        cost: "near zero, no LLM"
+        purpose: "who is alive"
+      reason:
+        who: "responders only"
+        cost: "research + LLM"
+        purpose: "why it died, what changed, what to say"
+    signal_rules:
+      - "Gated on clicks and replies, never opens (Apple Mail Privacy Protection and Gmail pre-fetch make opens unreliable)."
+    routing_back_to: "the client's existing hot/warm/cold segments — Amoris invents no taxonomy"
+
+  architecture:
+    diagram: "CLIENT SYSTEMS → ADAPTER IN → AMORIS REASONING CORE → ADAPTER OUT → CLIENT SYSTEMS → LEDGER"
+    orchestration: "n8n owns triggers and integrations"
+    reasoning: "LangGraph owns reasoning and decisions"
+    reasoning_core_is: "reusable IP built once; improves with every engagement"
+    adapters_are: "client-specific plumbing; what the build fee pays for"
+
+  fit:
+    gate: "human-closed sales"
+    verticals: [education, coaching, healthcare, insurance, real_estate, automotive, "considered-purchase consumer brands"]
+    requires:
+      - meaningful lead volume
+      - paid or owned acquisition
+      - structured process
+      - substantial historical database
+      - measurable conversion events
+      - human closers
+    not_a_fit: "self-serve checkout — no conversation happened, so no objection is on record"
+
+  commercial_model:
+    funnel: ["Opportunity Scan (free, selective)", "Pilot (paid, ~30 days, one workflow, agreed metric)", "Deployment", "Managed system (monthly = experiments, not support)"]
+    route_to_market_extras:
+      - "Agency partnership — Amoris partners with marketing agencies to work cohorts belonging to their clients, sharing recovered revenue."
+    pricing: "internal hypotheses only; not published"
+
+  honesty_constraints:
+    - "Amoris has no client results yet. Never claim any."
+    - "Never invent client names. Amoris has none."
+    - "Never call anything 'autonomous'. A human approves every send. Level-2 human-in-the-loop is a selling point."
+    - "Pre-Amoris operator record (Great Learning, CrunchPrep, MsgKart, plus Praveen's shipped code) is real and third-party verifiable — always attribute to that period, never as Amoris client work."
+
+  never_use_terms:
+    product_claims: [autonomous, "fully automated", "hands-free", "set and forget", "AI agent that sells", "replaces your SDR"]
+    marketing_filler: [leveraging, "passionate about", "thought leader", "in today's rapidly evolving", "game-changer", revolutionise, seamless, robust, cutting-edge, "unlock (verb)", supercharge, "10x your pipeline"]
+    false_claims: ["any client name", "any reply rate", "any revenue figure", "any conversion rate", "proven", "trusted by"]
+    retired_offer_names: ["GTM Audit (paid)", "Done With You", "Done For You", "Tier 1 / Tier 2 Agency AI OS", "Amoris AI SDR"]
+    entity_variants_to_avoid: ["Amoris AI", "Amoris Labs", "AMORIS", "Amoris Inc", "Amoris Pvt Ltd"]
+
+  voice:
+    rules:
+      - "Open on the problem the reader already feels, before naming the solution."
+      - "Numbers, not adjectives. '3 hours', not 'significant time'."
+      - "Short sentences. Fragments are fine when intentional."
+      - "End with a question or specific ask — never a soft fade."
+      - "Peer-to-peer, never vendor-to-buyer, never consultant-to-client."
+      - "Founder-led. 'I built.' 'I ran.' Never 'our team' — Amoris has no staff."
+      - "British English (organise, optimise, behaviour, analyse)."
+      - "State the currency: ₹ for INR, $ for USD."
+    transitions_use: ["That's the thing.", "Here's what happened.", "So.", "But.", "spaced em dashes"]
+    transitions_avoid: [Furthermore, "In conclusion", "It's worth noting"]
+
+sources:
+  - amoris_md
+  - amoris_glossary
+  - amoris_voice
+confidence: VERIFIED

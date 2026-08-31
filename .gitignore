@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.local
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+dist/
+build/
+node_modules/
+
+# worktree scratch (managed by parent Amoris repo)
+.claude/worktrees/

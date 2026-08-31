@@ -1,0 +1,107 @@
+# Projects: shipped systems.
+#
+# NOTE on Amoris framing: the AI GTM Engineer resume (DOCX) described
+# "Amoris AIOS" as an 18-agent multi-agent OS in 6 languages, 3-4 week
+# deploy cycle. That description is retired per amorisdocs/AMORIS.md
+# (dated 2026-08-27) and amorisdocs/glossary.md ("Retired — never use:
+# Tier 1 / Tier 2 Agency AI OS · Amoris AI SDR"). Amoris is now
+# positioned as an AI GTM agency building SKU-based revenue workflows.
+#
+# The shipped CODE (Intel Echo, Clawbot, RAG assistant, the diagnostic
+# app) is real and verifiable and stays as-is. What changed is Amoris's
+# commercial packaging around it.
+
+projects:
+
+  - id: intel_echo
+    name: "Intel Echo"
+    tagline: "LLM output-drift detection layer (published npm package)"
+    status: PUBLISHED
+    role: "Author"
+    summary: >-
+      Retrieval and LLM-output-drift detection layer. Open-sourced as an
+      npm package. Presented at an OpenAI Codex builder event.
+    stack:
+      - JavaScript
+      - Node
+      - npm
+    proof_link: https://github.com/praveenshahi
+    what_it_proves:
+      - Ships public, versioned developer tooling — not just internal prototypes.
+      - Understands failure modes of LLM systems in production (drift detection).
+    confidence: VERIFIED
+
+  - id: intel_echo_gtm
+    name: "Intel Echo GTM"
+    tagline: "Outbound messaging loop (technical stack)"
+    status: BUILT
+    role: "Author"
+    summary: >-
+      Applies the Intel Echo intelligence layer to outbound: signal-based
+      triggers, waterfall enrichment (Clay), and LLM personalization,
+      with n8n webhooks syncing replies and outcomes to CRM.
+    stack:
+      - Clay (waterfall enrichment)
+      - Instantly
+      - n8n (webhook workflows)
+      - LLM personalization
+    what_it_proves:
+      - Real GTM engineering: signals → enrichment → personalization → CRM sync in one loop.
+    outcome_note: >-
+      Per amorisdocs/AMORIS.md, Amoris has no client results to claim yet.
+      Any earlier "converted first SMB client cohort" line is retired
+      until such results are verifiable.
+    confidence: SOURCE_SUPPORTED
+
+  - id: clawbot
+    name: "Clawbot"
+    tagline: "Voice-AI SDR agent"
+    status: DEPLOYED
+    role: "Builder"
+    year: "2024"
+    summary: >-
+      Inbound voice agent on Bland.ai + ElevenLabs with a custom LangGraph
+      qualification tree; call outcomes sync to CRM via webhook. Self-deployed
+      on a VPS.
+    stack:
+      - Bland.ai
+      - ElevenLabs
+      - LangGraph
+      - VPS
+      - Telegram bot (control channel)
+      - Airtable CRM
+    what_it_proves:
+      - Can wire a modern voice-AI stack end to end.
+      - Understands qualification logic well enough to codify it as a graph.
+    confidence: VERIFIED
+
+  - id: rag_sales_kb
+    name: "RAG Sales Knowledge Base"
+    tagline: "Retrieval assistant for live deals"
+    status: SHIPPED
+    role: "Builder"
+    summary: >-
+      Retrieval-augmented assistant over sales collateral and objection
+      libraries that surfaces the right proof and answer mid-deal.
+    stack:
+      - RAG pipeline
+    what_it_proves:
+      - Practical RAG deployment against a real revenue workflow, not a toy corpus.
+    confidence: VERIFIED
+
+  - id: amoris_diagnostic_app
+    name: "Conversational AI diagnostic app"
+    tagline: "Full-stack solo build"
+    status: SHIPPED
+    role: "Sole builder"
+    summary: >-
+      React/Vite frontend, Supabase backend, Gemini API, payments enabled.
+      Full lifecycle: UX, prompt architecture, deployment, monetisation.
+    stack:
+      - React
+      - Vite
+      - Supabase
+      - Gemini API
+    what_it_proves:
+      - Full-stack, solo, revenue-shipping product; proves the "builds the AI he sells" positioning end to end.
+    confidence: VERIFIED

@@ -1,0 +1,43 @@
+# Identity: the canonical Praveen Shahi entity.
+# Every fact in this file is drawn verbatim from the master profile
+# (sources.master_profile). Never edit here without updating both.
+
+person:
+  name: Praveen Shahi
+  location: Bengaluru, India
+  timezone: Asia/Kolkata
+  contact:
+    email: praveenshahi13@gmail.com
+    phone: "+91 91009 33191"
+  links:
+    website: https://amoris.in
+    linkedin: https://linkedin.com/in/praveenshahi
+    github: https://github.com/praveenshahi
+
+positioning:
+  headline: "AI GTM Engineer — Ex-Amazon · Ex-Meta · builds the AI he sells"
+  one_line: >-
+    Commercial/GTM operator with 10+ years of revenue leadership who has
+    deliberately built hands-on capability across LLMs, agents, and GTM
+    engineering — and ships production systems solo.
+  arc:
+    - period: "2014–2022"
+      label: "GTM & revenue leadership foundation"
+      note: Fraud/risk analytics at Amazon and Meta, then sales/GTM leadership across CrunchPrep, Great Learning, Leverage Edu.
+    - period: "2023–present"
+      label: "Deliberate pivot into hands-on GenAI building"
+      note: Founder at Amoris shipping multi-agent AI systems; concurrent operator role at MsgKart applying the same stack inside a funded SaaS.
+  differentiation: >-
+    Not a world-class ML engineer and does not claim to be. Difference is the
+    intersection: commercial/GTM depth + hands-on modern AI stack (LangGraph,
+    RAG, agents, GTM engineering tools) — architects and ships practical
+    revenue systems others treat as separate specialisms.
+  never_say:
+    - "failed founder"
+    - anything that inflates Amazon/Meta titles beyond the truthful framing (Fraud/Risk Analyst at Amazon; Payments & Risk Associate, contingent via Accenture, at Meta)
+    - any tool or skill not traceable to knowledge/capabilities.yaml or knowledge/projects.yaml
+
+sources:
+  - master_profile
+  - ai_gtm_engineer_resume_docx
+confidence: VERIFIED

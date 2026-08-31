@@ -1,0 +1,84 @@
+# Source registry. Sources can be swapped or refreshed independently —
+# code should never hard-code paths, only source ids.
+#
+# Canonical order when sources conflict on Amoris positioning:
+#   amoris_md > amoris_glossary > amoris_voice > master_profile
+#     > ai_gtm_engineer_resume_docx > ats_resume_pdf
+
+sources:
+
+  - id: amoris_md
+    kind: markdown
+    path: "external:C:/Shahi backup/Amoris/admin/products/AMORISGTM/amorisdocs/AMORIS.md"
+    label: "Amoris — Start Here"
+    last_seen: "2026-08-27"
+    authority: canonical_amoris
+    notes: >-
+      Self-declared entry point for any LLM answering about Amoris.
+      Reframes the offering as an AI GTM agency shipping SKU-based
+      revenue workflows. Supersedes older Cowork-tier / Amoris AIOS
+      framings on Amoris positioning.
+
+  - id: amoris_glossary
+    kind: markdown
+    path: "external:C:/Shahi backup/Amoris/admin/products/AMORISGTM/amorisdocs/glossary.md"
+    label: "Amoris — canonical terms"
+    last_seen: "2026-08-27"
+    authority: canonical_amoris
+    notes: "Entity consistency for AEO. Retired-term list is enforced by the system prompt and verifier."
+
+  - id: amoris_voice
+    kind: markdown
+    path: "external:C:/Shahi backup/Amoris/admin/products/AMORISGTM/amorisdocs/voice.md"
+    label: "Amoris — voice rules and samples"
+    last_seen: "2026-08-27"
+    authority: canonical_amoris
+
+  - id: amoris_identity
+    kind: markdown
+    path: "external:C:/Shahi backup/Amoris/admin/products/AMORISGTM/amorisdocs/identity.md"
+    label: "Amoris — identity brief (Praveen)"
+    authority: reference
+    notes: "Older tier-1/tier-2 language is retired per AMORIS.md; treat the proof-point paragraph as still valid."
+
+  - id: master_profile
+    kind: markdown
+    path: "external:C:/Users/prave/Downloads/Praveen_Shahi_Master_Profile.md"
+    label: "Praveen Shahi — Master Profile & Role Research"
+    last_seen: "2026-09-01"
+    authority: canonical_praveen
+    notes: >-
+      Source of truth for Praveen's individual positioning and experience.
+      Where it disagrees with AMORIS.md on Amoris packaging, AMORIS.md wins.
+
+  - id: ai_gtm_engineer_resume_docx
+    kind: docx
+    path: "external:C:/Users/prave/Downloads/Praveen_Shahi_AI_GTM_Engineer.docx"
+    label: "Praveen Shahi — AI GTM Engineer resume (DOCX)"
+    last_seen: "2026-09-01"
+    authority: canonical_praveen
+
+  - id: ats_resume_pdf
+    kind: pdf
+    path: "portfolioprojects/praveenshahi-site/Praveen_Shahi_Resume_ATS.pdf"
+    label: "ATS resume (older revision)"
+    last_seen: "2026-09-01"
+    authority: legacy
+
+  - id: amoris_live_site
+    kind: web
+    path: "https://amoris.in"
+    authority: canonical
+    notes: "Live production site. Redesign went live 2026-08-29."
+
+  - id: linkedin
+    kind: web
+    path: "https://linkedin.com/in/praveenshahi"
+    authority: canonical
+    notes: "Not yet ingested."
+
+  - id: github
+    kind: web
+    path: "https://github.com/praveenshahi"
+    authority: canonical
+    notes: "Not yet ingested. Intel Echo published here."

@@ -1,0 +1,165 @@
+# Capabilities: what Praveen can do.
+# Each capability is grounded in shipped evidence (project id) or role
+# experience (experience id). Tools listed are ones Praveen has actually
+# used, per the master profile. Suggested-but-unverified adjacencies go
+# under `suggested_adjacent_tools` at the file tail — never mixed in.
+
+capabilities:
+
+  - id: ai_gtm_engineering
+    label: "AI GTM Engineering"
+    summary: >-
+      Design and ship end-to-end AI-powered revenue systems: waterfall
+      enrichment, LLM personalization, webhook-triggered outbound, signal-based
+      triggers, CRM sync. The 2025–2026 lane the market calls "AI GTM Engineer".
+    mechanisms:
+      - waterfall enrichment (multi-provider fill-rate logic)
+      - webhook-triggered workflows
+      - signal-based outbound triggers
+      - LLM personalization at scale
+      - automated CRM sync
+    tools_used:
+      - Clay
+      - Apollo
+      - Lusha
+      - Instantly
+      - Smartlead
+      - n8n
+      - Make
+      - Zapier
+      - HubSpot
+      - Airtable
+    evidence: [intel_echo_gtm, msgkart, amoris_aios]
+    confidence: VERIFIED
+
+  - id: llm_agent_engineering
+    label: "LLM & AI-Agent Engineering"
+    summary: >-
+      Architect multi-agent systems with shared memory and orchestration.
+      Build RAG pipelines, prompt architectures, and human-in-the-loop
+      review flows. Ship them to production.
+    mechanisms:
+      - multi-agent orchestration
+      - shared-memory agent architecture
+      - RAG pipelines
+      - prompt architecture & evaluation
+      - LLM output-drift detection
+      - human-in-the-loop review design
+    tools_used:
+      - LangGraph
+      - Claude Cowork
+      - Claude API
+      - OpenAI API
+      - Gemini 2.5
+      - RAG
+    evidence: [amoris_aios, intel_echo, rag_sales_kb, clawbot]
+    confidence: VERIFIED
+
+  - id: voice_ai
+    label: "Voice AI"
+    summary: >-
+      Build inbound voice agents with custom qualification logic, CRM sync,
+      and self-hosted deployment.
+    mechanisms:
+      - custom persona design
+      - LangGraph qualification trees
+      - VPS deployment
+      - webhook CRM sync
+    tools_used:
+      - Bland.ai
+      - ElevenLabs
+      - LangGraph
+    evidence: [clawbot, amoris_aios]
+    confidence: VERIFIED
+
+  - id: gtm_leadership
+    label: "GTM Leadership & Revenue"
+    summary: >-
+      Carry a revenue number: build GTM 0→1, open new markets from zero
+      pipeline, run consultative sales orgs at 30–150+ headcount, own P&L.
+    mechanisms:
+      - GTM 0→1 design
+      - MEDDIC & SPIN sales frameworks
+      - Consultative sales training (300+ reps trained)
+      - Playbook & OJT design
+      - Funnel architecture
+      - Forecasting
+      - P&L ownership
+    tools_used: []
+    evidence: [msgkart, great_learning, leverage_edu, crunchprep]
+    confidence: VERIFIED
+
+  - id: sales_enablement
+    label: "Sales Enablement & Training"
+    summary: >-
+      Build playbooks, ramp programs and OKR architecture; personally deliver
+      consultative-sales training. Measurable ramp and productivity uplift.
+    mechanisms:
+      - Playbook rebuilds
+      - OJT programs & coaching cadences
+      - OKR architecture
+      - Objection libraries & demo scripts
+    tools_used: []
+    evidence: [leverage_edu, great_learning, msgkart]
+    confidence: VERIFIED
+
+  - id: build_and_deploy
+    label: "Build & Deploy"
+    summary: >-
+      Full-stack build and self-deploy: frontend, backend, APIs, VPS.
+      Ship real products end to end, solo.
+    mechanisms:
+      - REST APIs & webhooks
+      - VPS + NGINX deployment
+      - npm publishing
+    tools_used:
+      - Python
+      - SQL
+      - JavaScript
+      - Node
+      - React
+      - Vite
+      - Supabase
+      - PostgreSQL
+      - Claude Code
+      - Cursor
+      - Git
+      - GitHub
+    evidence: [amoris_aios, intel_echo, clawbot]
+    confidence: VERIFIED
+
+  - id: risk_analytics_foundation
+    label: "Risk & Data-Analytics Foundation"
+    summary: >-
+      Early career in large-dataset pattern detection at Amazon and Meta —
+      framed truthfully as foundation, not as senior data-science credentials.
+    mechanisms:
+      - SQL-driven pattern detection
+      - Fraud pattern recognition across marketplaces
+      - RPA / automation collaboration
+    tools_used:
+      - SQL
+    evidence: [amazon, meta]
+    confidence: VERIFIED
+
+# Adjacent tools common in 2026 AI-GTM-Engineer postings that Praveen has
+# NOT confirmed shipping with. These are candidates to verify with him
+# before naming in outreach or the answer stream. Never present these as
+# claimed skills — the agent must qualify them as "market-standard,
+# unverified for Praveen" if it references them at all.
+suggested_adjacent_tools:
+  confidence: UNKNOWN
+  note: "Ask Praveen before naming any of these in a claim about his experience."
+  items:
+    - Model Context Protocol (MCP)
+    - LangSmith / Braintrust (LLM evals)
+    - Pinecone / Weaviate / Chroma / pgvector (vector DBs)
+    - Retell.ai (voice AI, adjacent to Bland.ai)
+    - Salesforce & Salesforce Flow
+    - Outreach.io / Salesloft (sequencers, adjacent to Instantly/Smartlead)
+    - Segment / Rudderstack (CDP)
+    - Snowflake / BigQuery (warehouses)
+    - dbt (transformations)
+    - Cloudflare Workers / Vercel edge deploys
+    - TypeScript strict / type-safe APIs
+    - Anthropic tool use / OpenAI function calling / structured outputs

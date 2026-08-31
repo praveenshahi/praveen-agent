@@ -1,0 +1,131 @@
+# Experience: professional roles, in reverse chronological order.
+# `id` is the stable key referenced from capabilities.yaml/projects.yaml.
+# 2023–present is a single deliberate build arc, containing Amoris (founder)
+# and MsgKart (operating role). On space-constrained surfaces the agent
+# should present them together as one arc; here they are stored as separate
+# entries because both are truthful and structured retrieval needs the split.
+
+experience:
+
+  - id: amoris
+    company: Amoris (AI automation agency)
+    role: Founder
+    period: "Mar 2023 – Present"
+    location: Bengaluru
+    arc: "2023-present build phase"
+    responsibilities:
+      - Designed and shipped Amoris AIOS, a multi-agent operating system built on LangGraph + Claude Cowork, running 18 named AI agents (voice, chat, knowledge, sales, operations) with shared memory and one command centre.
+      - Deployed live in 6 languages with 3–4 week client deploy cycle; integrations with WhatsApp, Gmail, CRM, Calendar, Sheets, Slack.
+      - Built and open-sourced Intel Echo (LLM drift-detection / retrieval layer, published npm package) and Intel Echo GTM (outbound messaging loop).
+      - Advises early-stage and SMB teams on AI adoption, agent workflows and outbound engineering; runs client audits and scope calls end to end.
+    proofs: [amoris_aios, intel_echo, intel_echo_gtm, clawbot, rag_sales_kb]
+    confidence: VERIFIED
+
+  - id: msgkart
+    company: MsgKart (AI-agent & automation SaaS)
+    role: Growth Head
+    period: "Jun 2025 – Jan 2026"
+    location: Bengaluru
+    arc: "2023-present build phase"
+    responsibilities:
+      - "Joined beta-stage product with no pipeline, playbook, sales team or budget; built the entire GTM and closed the first 5 paying clients with zero marketing spend."
+      - "Ran the motion on an AI GTM stack: Clay, Lusha, Instantly, custom GPT workflows."
+      - Authored a repeatable SPIN/MEDDIC playbook with demo scripts and objection libraries for non-technical SMB buyers skeptical of AI.
+      - Stood up an inbound content engine alongside outbound to compound pipeline at no incremental cost.
+    exit_context: "Exited due to founder misalignment on the depth of AI adoption investment required to scale GTM."
+    confidence: VERIFIED
+
+  - id: leverage_edu
+    company: Leverage Edu
+    role: "Senior Manager — Sales Enablement & GTM"
+    period: "Nov 2022 – Mar 2023"
+    location: Delhi-NCR
+    responsibilities:
+      - Rebuilt playbook, training modules and OKR architecture for a 70–80 person sales team across UK/US/Australia verticals.
+      - Personally delivered consultative-sales training — 15% faster new-hire ramp, +25% productivity.
+      - Partnered with leadership on product pivots and revenue-model redesign; defined pricing, packaging and GTM motion for new-market initiatives.
+    metrics:
+      - "15% faster new-hire ramp"
+      - "+25% productivity"
+      - "70–80 person team; UK / US / Australia coverage"
+    confidence: VERIFIED
+
+  - id: great_learning
+    company: Great Learning
+    role: "Senior Manager — Sales & GTM Strategy"
+    period: "Jan 2021 – Jul 2022"
+    location: Gurugram / Remote
+    responsibilities:
+      - Built the full market-entry GTM for LATAM and Africa (AI & Analytics programs) from zero pipeline.
+      - Ran OJT programs and coaching cadences, training 150+ consultants in consultative sales.
+      - Redesigned cross-functional planning and OKR alignment.
+    metrics:
+      - "$120K+/month net-new revenue"
+      - "33% attrition reduction"
+      - "2× productivity uplift"
+      - "50% reduction in planning cycle time"
+      - "150+ consultants trained"
+    confidence: VERIFIED
+
+  - id: crunchprep
+    company: CrunchPrep
+    role: "Head of Sales & Marketing"
+    period: "Oct 2018 – Dec 2020"
+    location: Hyderabad
+    responsibilities:
+      - Built a 30+ member inside-sales team from scratch with full P&L ownership.
+      - Grew a 1M+ annual-reader community and 200K+ email base as a high-intent inbound acquisition engine.
+    metrics:
+      - "Scaled ARR to ₹3.5 Cr"
+      - "1M+ annual readers"
+      - "200K+ email subscribers"
+      - "30+ inside-sales team"
+    confidence: VERIFIED
+
+  - id: deloz
+    company: Deloz
+    role: "Project Manager — Sales Automation SaaS"
+    period: "Jul 2017 – Oct 2018"
+    location: Hyderabad
+    responsibilities:
+      - Led a 15+ member cross-functional team (PMs, designers, developers).
+      - Developed customer-centric product roadmap driving revenue uplift via prioritised releases.
+    metrics:
+      - "+50% delivery velocity"
+      - "+15% revenue"
+    confidence: VERIFIED
+
+  - id: meta
+    company: Meta (contingent via Accenture)
+    role: "Payments & Risk Associate"
+    period: "2017"
+    location: Hyderabad
+    responsibilities:
+      - Payments risk operations and analytics.
+    framing_note: >-
+      Truthful framing per master profile: contingent role via Accenture,
+      short duration. Never inflate to a direct Meta hire.
+    confidence: VERIFIED
+
+  - id: amazon
+    company: Amazon
+    role: "Fraud & Risk Analyst — Risk Mining team"
+    period: "Sep 2014 – May 2017"
+    location: Hyderabad
+    responsibilities:
+      - Governed fraud pattern recognition across 10 Amazon global marketplaces using SQL analytics.
+      - Collaborated on RPA and automation projects with Business Analysts; calibrated BI requirements across Hyderabad, Luxembourg, Seattle, and London.
+    metrics:
+      - "$2M+ fraud savings"
+      - "10 global marketplaces"
+    framing_note: >-
+      Truthful framing: analyst role, not senior data science. Framed as
+      early, deep exposure to pattern-finding in large datasets years before
+      "AI adoption" was a job title.
+    confidence: VERIFIED
+
+education:
+  - degree: "B.Tech, Electrical, Electronics & Communications Engineering"
+    institution: "ABES Engineering College (UPTU)"
+    year: 2014
+    confidence: VERIFIED
